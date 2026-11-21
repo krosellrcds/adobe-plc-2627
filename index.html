@@ -785,6 +785,46 @@ section h2 { color: var(--espresso); }
 .translate strong { color: var(--indesign); }
 footer { border-top-color: rgb(239 231 230 / 14%); }
 footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--latte); }
+.tab[data-program="illustrator"][aria-selected="true"] {
+  background: var(--illustrator);
+  border-color: var(--illustrator);
+  color: var(--espresso);
+}
+.tab[data-program="indesign"][aria-selected="true"] {
+  background: var(--indesign);
+  border-color: var(--indesign);
+  color: var(--espresso);
+}
+.reference-panel[hidden] { display: none; }
+.reference-panel[aria-labelledby="reference-tab-ai"] .reference-card { border-top: 6px solid var(--illustrator); }
+.reference-panel[aria-labelledby="reference-tab-id"] .reference-card { border-top: 6px solid var(--indesign); }
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.resource-list a {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border: 1px solid rgb(59 18 8 / 16%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 48%);
+  color: var(--espresso);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease;
+}
+.resource-list li:nth-child(3n + 1) a { background: var(--latte); }
+.resource-list li:nth-child(3n + 2) a { background: var(--indesign); }
+.resource-list li:nth-child(3n) a { background: var(--terracotta); }
+.resource-list a:hover { transform: translateY(-3px); background: var(--illustrator); }
 </style>
 </head>
 <body>
@@ -797,11 +837,11 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
       <span>PLC Cohort 2026-2027</span>
     </a>
     <nav class="nav" aria-label="Page sections">
-      <a href="#about">About</a>
-      <a href="#tools">Programs</a>
+      <a href="#about">Overview</a>
+      <a href="#resources">Additional resources</a>
       <a href="#tutorials">Sessions</a>
       <a href="#projects">Projects</a>
-      <a href="#next">Resources</a>
+      <a href="#next">After the cohort</a>
     </nav>
   </div>
 </header>
@@ -815,7 +855,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <div class="wrap bento">
     <div class="panel b-title">
       <h1>Make ideas<br>look like<br>something.</h1>
-      <p class="sub">A hands-on creative cohort for beginners. Learn Illustrator and InDesign, then turn what you learn into work you’re proud to share.</p>
+      <p class="sub">A hands-on creative cohort for beginners. Learn Illustrator and InDesign, then turn what you learn into portfolio-ready pieces.</p>
       <div class="cta">
         <a class="btn" href="#about">See what you’ll learn</a>
         <a class="btn ghost" href="#projects">Browse projects</a>
@@ -847,7 +887,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <!-- ABOUT SECTION: What participants will learn in each program -->
 <section id="about">
   <div class="wrap">
-    <h2>Two programs, two specialty applications</h2>
+    <h2>The programs</h2>
     <p class="lead">Illustrator is where you draw. InDesign is where you arrange. Beginners learn them side by side, so a logo made in one can land on a page built in the other.</p>
 
     <div class="flavors">
@@ -889,13 +929,14 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
     <p class="lead" style="color:var(--ink)">Pick a program to see the handful of tools beginners reach for in every session.</p>
 
     <div class="tabs" role="tablist" aria-label="Choose a program">
-      <button class="tab" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="true">Illustrator</button>
-      <button class="tab" role="tab" id="tab-id" aria-controls="panel-id" aria-selected="false" tabindex="-1">InDesign</button>
+      <button class="tab" role="tab" id="tab-ai" data-program="illustrator" aria-controls="panel-ai" aria-selected="true">Illustrator</button>
+      <button class="tab" role="tab" id="tab-id" data-program="indesign" aria-controls="panel-id" aria-selected="false" tabindex="-1">InDesign</button>
     </div>
 
     <div class="toolgrid" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
       <div class="tool"><h3>Selection <kbd>V</kbd></h3><p>Move, resize, and rotate whole objects.</p></div>
       <div class="tool"><h3>Direct Selection <kbd>A</kbd></h3><p>Edit individual anchor points and handles to reshape a path.</p></div>
+      <div class="tool"><h3>Paintbrush <kbd>B</kbd></h3><p>Draw freehand strokes with the Paintbrush tool.</p></div>
       <div class="tool"><h3>Pen <kbd>P</kbd></h3><p>Draw precise straight lines and smooth curves.</p></div>
       <div class="tool"><h3>Shape tools <kbd>M</kbd> <kbd>L</kbd></h3><p>Draw rectangles and ellipses, the building blocks of most logos.</p></div>
       <div class="tool"><h3>Shape Builder <kbd>Shift+M</kbd></h3><p>Merge or cut away overlapping shapes by dragging across them.</p></div>
@@ -965,57 +1006,110 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
 
     <div class="quick-reference" aria-labelledby="quick-reference-title">
       <h3 id="quick-reference-title">Quick reference</h3>
-      <p>A handy guide to common shortcuts, print terms, and places to find design inspiration. Add to it as you learn.</p>
-      <div class="reference-grid">
-        <article class="panel reference-card">
-          <h4>Main tool shortcuts</h4>
-          <dl class="reference-list">
-            <dt>Selection</dt><dd><kbd>V</kbd> Select and move objects or frames.</dd>
-            <dt>Type</dt><dd><kbd>T</kbd> Create or edit text.</dd>
-            <dt>Rectangle Frame</dt><dd><kbd>F</kbd> Create an image placeholder in InDesign.</dd>
-            <dt>Direct Selection</dt><dd><kbd>A</kbd> Edit points and paths in Illustrator.</dd>
-          </dl>
-        </article>
+      <p>Select a program for its shortcuts and quick tips.</p>
+      <div class="tabs" role="tablist" aria-label="Choose a quick reference guide">
+        <button class="tab" role="tab" id="reference-tab-ai" data-program="illustrator" aria-controls="reference-panel-ai" aria-selected="false" tabindex="-1">Illustrator</button>
+        <button class="tab" role="tab" id="reference-tab-id" data-program="indesign" aria-controls="reference-panel-id" aria-selected="true">InDesign</button>
+      </div>
 
-        <article class="panel reference-card">
-          <h4>Print media terms</h4>
-          <dl class="reference-list">
-            <dt>Margin</dt><dd>The space between the page edge and the main content. Keep important text and images inside it.</dd>
-            <dt>Bleed</dt><dd>Artwork that extends beyond the trim edge so color reaches the cut edge. 0.125 in (3 mm) is common; check your printer’s specifications.</dd>
-            <dt>Gutter</dt><dd>The space between columns, or the inner margin where facing pages meet at the binding.</dd>
-          </dl>
-        </article>
+      <div class="reference-panel" id="reference-panel-ai" role="tabpanel" aria-labelledby="reference-tab-ai" hidden>
+        <div class="reference-grid">
+          <article class="panel reference-card">
+            <h4>Illustrator tool shortcuts</h4>
+            <dl class="reference-list">
+              <dt>Selection</dt><dd><kbd>V</kbd> Select and transform whole objects.</dd>
+              <dt>Direct Selection</dt><dd><kbd>A</kbd> Edit individual points and paths.</dd>
+              <dt>Pen</dt><dd><kbd>P</kbd> Draw straight lines and curves.</dd>
+              <dt>Rectangle / Ellipse</dt><dd><kbd>M</kbd> / <kbd>L</kbd> Draw basic shapes.</dd>
+              <dt>Shape Builder</dt><dd><kbd>Shift+M</kbd> Combine or remove overlapping shapes.</dd>
+              <dt>Type</dt><dd><kbd>T</kbd> Add and format text.</dd>
+              <dt>Eyedropper</dt><dd><kbd>I</kbd> Sample color and appearance.</dd>
+              <dt>Artboards</dt><dd><kbd>Shift+O</kbd> Create and edit artboards.</dd>
+            </dl>
+          </article>
 
-        <article class="panel reference-card">
-          <h4>Design keywords</h4>
-          <dl class="reference-list">
-            <dt>Alignment</dt><dd>How text and objects line up to create order.</dd>
-            <dt>Contrast</dt><dd>Differences in size, color, or weight that help elements stand apart.</dd>
-            <dt>Hierarchy</dt><dd>The visual order that guides readers to what matters first.</dd>
-            <dt>White space</dt><dd>Open space around content that helps a layout feel clear and balanced.</dd>
-            <dt>Typography</dt><dd>The choice and arrangement of type to make text readable and expressive.</dd>
-          </dl>
-        </article>
+          <article class="panel reference-card">
+            <h4>Vector basics</h4>
+            <dl class="reference-list">
+              <dt>Path</dt><dd>A line or shape made from points and segments.</dd>
+              <dt>Anchor point</dt><dd>A point that controls a path’s position and direction.</dd>
+              <dt>Fill</dt><dd>The color or appearance inside a shape.</dd>
+              <dt>Stroke</dt><dd>The outline applied to a path or shape.</dd>
+              <dt>Artboard</dt><dd>The page-sized area used to arrange and export artwork.</dd>
+            </dl>
+          </article>
 
-        <article class="panel reference-card">
-          <h4>Resources and inspiration</h4>
-          <ul class="reference-links">
-            <li>Free photos and video: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> · <a href="https://burst.shopify.com/" target="_blank" rel="noopener">Burst by Shopify</a></li>
-            <li>Design inspiration: <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
-            <li>Visual discovery: <a href="https://www.cosmos.so/" target="_blank" rel="noopener">Cosmos</a> · <a href="https://savee.it/" target="_blank" rel="noopener">Savee</a> · <a href="https://same.energy/" target="_blank" rel="noopener">Same Energy</a></li>
-          </ul>
-        </article>
+          <article class="panel reference-card">
+            <h4>Before you export</h4>
+            <dl class="reference-list">
+              <dt>Scale</dt><dd>Vector artwork can be resized without losing sharpness.</dd>
+              <dt>Type</dt><dd>Keep an editable copy before converting type to outlines.</dd>
+              <dt>Format</dt><dd>Choose a format that matches the destination: print, web, or another app.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="reference-panel" id="reference-panel-id" role="tabpanel" aria-labelledby="reference-tab-id">
+        <div class="reference-grid">
+          <article class="panel reference-card">
+            <h4>InDesign tool shortcuts</h4>
+            <dl class="reference-list">
+              <dt>Selection</dt><dd><kbd>V</kbd> Select and move objects or frames.</dd>
+              <dt>Type</dt><dd><kbd>T</kbd> Create or edit text.</dd>
+              <dt>Rectangle Frame</dt><dd><kbd>F</kbd> Create an image placeholder.</dd>
+              <dt>Gap</dt><dd><kbd>U</kbd> Adjust space between objects.</dd>
+              <dt>Pages panel</dt><dd><kbd>F12</kbd> Open the Pages panel.</dd>
+              <dt>Export</dt><dd><kbd>Ctrl/Cmd+E</kbd> Export a PDF.</dd>
+            </dl>
+          </article>
+
+          <article class="panel reference-card">
+            <h4>Print media terms</h4>
+            <dl class="reference-list">
+              <dt>Margin</dt><dd>The space between the page edge and the main content. Keep important text and images inside it.</dd>
+              <dt>Bleed</dt><dd>Artwork that extends beyond the trim edge so color reaches the cut edge. 0.125 in (3 mm) is common; check your printer’s specifications.</dd>
+              <dt>Gutter</dt><dd>The space between columns, or the inner margin where facing pages meet at the binding.</dd>
+            </dl>
+          </article>
+
+          <article class="panel reference-card">
+            <h4>Layout essentials</h4>
+            <dl class="reference-list">
+              <dt>Alignment</dt><dd>How text and objects line up to create order.</dd>
+              <dt>Hierarchy</dt><dd>The visual order that guides readers to what matters first.</dd>
+              <dt>White space</dt><dd>Open space around content that helps a layout feel clear and balanced.</dd>
+              <dt>Typography</dt><dd>The choice and arrangement of type to make text readable and expressive.</dd>
+            </dl>
+          </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
   <!-- END TUTORIALS SECTION -->
 
+  <!-- ADDITIONAL RESOURCES SECTION: Curated external links -->
+<section id="resources">
+  <div class="wrap">
+    <h2>Additional resources</h2>
+    <ul class="resource-list">
+      <li><a href="https://same.energy/" target="_blank" rel="noopener">Same Energy</a></li>
+      <li><a href="https://www.cosmos.so/" target="_blank" rel="noopener">Cosmos</a></li>
+      <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
+      <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://burst.shopify.com/" target="_blank" rel="noopener">Burst</a></li>
+      <li><a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a></li>
+    </ul>
+  </div>
+</section>
+  <!-- END ADDITIONAL RESOURCES SECTION -->
+
   <!-- PROJECTS SECTION: Participant project gallery -->
 <section id="projects">
   <div class="wrap">
     <h2>Participant projects</h2>
-    <p class="lead" style="color:var(--ink)">Every colleague finishes with a magazine word page about themselves: type, color, and layout used to say who they are.</p>
+    <p class="lead" style="color:var(--ink)">Every colleague finishes with a handful of digital projects: type, color, and layout used to say who they are.</p>
 
     <!-- To add real work: replace a .tile with <img src="..." alt="..."> inside the same <figure>, and update the caption. -->
     <div class="gallery">
@@ -1061,7 +1155,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
         <ul class="translate">
           <li><strong>Consistent communications</strong><span>Newsletters, handbooks, and reports that look like they came from one hand.</span></li>
           <li><strong>Posters, signs, and flyers</strong><span>Materials you can adjust in minutes instead of waiting on someone else.</span></li>
-          <li><strong>Print-ready files</strong><span>Export PDFs that a printer accepts, with the right size, margins, and color.</span></li>
+          <li><strong>Print-ready files</strong><span>Export PDFs that are print-ready, with the right size, margins, and color.</span></li>
           <li><strong>Better work with designers</strong><span>Share the same vocabulary, give clearer feedback, and know what’s possible.</span></li>
           <li><strong>A portfolio you can point to</strong><span>Your word page is evidence of new skills for reviews and applications.</span></li>
         </ul>
@@ -1088,22 +1182,25 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
 <!-- TAB INTERACTION: Switch between Illustrator and InDesign tools -->
 <script>
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function select(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { select(tab); });
-    tab.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        select(next); next.focus();
-      }
+  var tablists = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"]'));
+  tablists.forEach(function (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          select(next); next.focus();
+        }
+      });
     });
   });
 })();
