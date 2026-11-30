@@ -666,6 +666,7 @@ body {
 }
 .brand i { border-color: var(--espresso); }
 .nav a:hover { background: var(--illustrator); color: var(--espresso); border-color: var(--illustrator); }
+.nav .drive-link { background: var(--indesign); color: var(--espresso); }
 .btn.ghost { color: var(--espresso); border-color: rgb(59 18 8 / 36%); }
 .btn.ghost:hover { background: var(--espresso); color: var(--cream); }
 .panel { border-color: rgb(59 18 8 / 14%); }
@@ -677,6 +678,13 @@ body {
     radial-gradient(ellipse at 25% 22%, rgb(255 255 255 / 54%), transparent 26%),
     linear-gradient(145deg, #f3dfc5, var(--latte) 58%, #9a5633);
   box-shadow: 0 24px 80px rgb(59 18 8 / 18%);
+}
+.mini-flyer {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgb(59 18 8 / 20%);
 }
 .stage {
   border-color: rgb(239 231 230 / 88%);
@@ -795,9 +803,29 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   border-color: var(--indesign);
   color: var(--espresso);
 }
+#reference-download[data-program="illustrator"] {
+  background: var(--illustrator);
+  color: var(--espresso);
+}
+#reference-download[data-program="indesign"] {
+  background: var(--indesign);
+  color: var(--espresso);
+}
+#reference-download[hidden] { display: none; }
 .reference-panel[hidden] { display: none; }
 .reference-panel[aria-labelledby="reference-tab-ai"] .reference-card { border-top: 6px solid var(--illustrator); }
 .reference-panel[aria-labelledby="reference-tab-id"] .reference-card { border-top: 6px solid var(--indesign); }
+.flavor::before { display: none; }
+.flavor.cyan {
+  border-top: 6px solid var(--illustrator);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 48%);
+}
+.flavor.blue {
+  border-top: 6px solid var(--indesign);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 48%);
+}
 .resource-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -808,23 +836,24 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
 }
 .resource-list a {
   display: flex;
-  min-height: 84px;
-  align-items: center;
-  justify-content: center;
+  min-height: 140px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
   padding: 18px;
   border: 1px solid rgb(59 18 8 / 16%);
-  border-radius: 20px;
+  border-radius: 24px;
+  border-top: 6px solid var(--espresso);
   background: rgb(255 255 255 / 48%);
   color: var(--espresso);
-  font-weight: 800;
-  text-align: center;
+  text-align: left;
   text-decoration: none;
-  transition: transform .18s ease, background .18s ease;
+  transition: transform .18s ease;
 }
-.resource-list li:nth-child(3n + 1) a { background: var(--latte); }
-.resource-list li:nth-child(3n + 2) a { background: var(--indesign); }
-.resource-list li:nth-child(3n) a { background: var(--terracotta); }
-.resource-list a:hover { transform: translateY(-3px); background: var(--illustrator); }
+.resource-list a strong { font-weight: 800; }
+.resource-list a span { font-size: .9rem; font-weight: 400; line-height: 1.45; }
+.resource-list a:hover { transform: translateY(-3px); }
 </style>
 </head>
 <body>
@@ -841,7 +870,8 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
       <a href="#resources">Additional resources</a>
       <a href="#tutorials">Sessions</a>
       <a href="#projects">Projects</a>
-      <a href="#next">After the cohort</a>
+      <a class="drive-link" href="https://drive.google.com/drive/folders/1oJhW-K0VjbuzxK1iRUUNFdR-ptniptbI?usp=sharing" target="_blank" rel="noopener" aria-label="Current cohort Google Drive folder for tutorials, templates, and work uploads">Cohort Drive</a>
+      <a href="#next" hidden>After the cohort</a>
     </nav>
   </div>
 </header>
@@ -863,14 +893,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
     </div>
 
     <div class="panel b-art ck">
-      <div class="sticker">for<br>beginners</div>
-      <div class="stage" role="img" aria-label="A colorful graphic poster with playful shapes and Illustrator and InDesign marks">
-        <div class="hero-art-copy" aria-hidden="true">Draw it.<br>Lay it out.<span>✳</span></div>
-        <div class="app-logos" aria-hidden="true">
-          <div class="app-logo ai"><span class="app-icon">Ai</span><span>Illustrator</span></div>
-          <div class="app-logo id"><span class="app-icon">Id</span><span>InDesign</span></div>
-        </div>
-      </div>
+      <img class="mini-flyer" src="images/mini-flyer.jpg" alt="Mini flyer reading Let’s Get Creative, featuring Illustrator and InDesign app icons." width="256" height="280">
     </div>
 
     <div class="b-row">
@@ -917,7 +940,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
       </article>
     </div>
 
-    <p class="note">No design background needed. If you can use a word processor, you can start here.</p>
+    <p class="note">No design background needed.</p>
   </div>
 </section>
   <!-- END ABOUT SECTION -->
@@ -1011,6 +1034,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
         <button class="tab" role="tab" id="reference-tab-ai" data-program="illustrator" aria-controls="reference-panel-ai" aria-selected="false" tabindex="-1">Illustrator</button>
         <button class="tab" role="tab" id="reference-tab-id" data-program="indesign" aria-controls="reference-panel-id" aria-selected="true">InDesign</button>
       </div>
+      <button class="btn" id="reference-download" data-program="indesign" type="button" hidden>Download InDesign guide (PDF)</button>
 
       <div class="reference-panel" id="reference-panel-ai" role="tabpanel" aria-labelledby="reference-tab-ai" hidden>
         <div class="reference-grid">
@@ -1094,12 +1118,15 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <div class="wrap">
     <h2>Additional resources</h2>
     <ul class="resource-list">
-      <li><a href="https://same.energy/" target="_blank" rel="noopener">Same Energy</a></li>
-      <li><a href="https://www.cosmos.so/" target="_blank" rel="noopener">Cosmos</a></li>
-      <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
-      <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li>
-      <li><a href="https://burst.shopify.com/" target="_blank" rel="noopener">Burst</a></li>
-      <li><a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a></li>
+      <li><a href="https://same.energy/" target="_blank" rel="noopener"><strong>Same Energy</strong><span>Find visually related images to explore styles, colors, and references.</span></a></li>
+      <li><a href="https://www.cosmos.so/" target="_blank" rel="noopener"><strong>Cosmos</strong><span>Collect and organize visual references into inspiration boards.</span></a></li>
+      <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener"><strong>Pinterest</strong><span>Discover and save inspiration, references, and mood-board ideas.</span></a></li>
+      <li><a href="https://www.behance.net/" target="_blank" rel="noopener"><strong>Behance</strong><span>Adobe’s creative portfolio community for sharing work and discovering designers’ projects.</span></a></li>
+      <li><a href="https://burst.shopify.com/" target="_blank" rel="noopener"><strong>Burst</strong><span>Browse free stock photography for mockups, posters, and layouts.</span></a></li>
+      <li><a href="https://www.pexels.com/" target="_blank" rel="noopener"><strong>Pexels</strong><span>Find free photos and videos to use as visual assets in design projects.</span></a></li>
+      <li><a href="https://www.fontsquirrel.com/" target="_blank" rel="noopener"><strong>Font Squirrel</strong><span>Browse hand-picked fonts; check each font’s license before using it.</span></a></li>
+      <li><a href="https://fonts.google.com/" target="_blank" rel="noopener"><strong>Google Fonts</strong><span>Preview and pair a large library of open-source fonts for your designs.</span></a></li>
+      <li><a href="https://www.dafont.com/" target="_blank" rel="noopener"><strong>DaFont</strong><span>Explore fonts by style, especially distinctive display faces; check usage rights before publishing.</span></a></li>
     </ul>
   </div>
 </section>
@@ -1143,7 +1170,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <!-- END PROJECTS SECTION -->
 
   <!-- CLOSING SECTION: Skills participants can use beyond the cohort -->
-<section id="next">
+<section id="next" hidden>
   <div class="wrap">
     <div class="wrapper ck">
       <div class="label">
@@ -1192,6 +1219,10 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      if (tablist.getAttribute('aria-label') === 'Choose a quick reference guide') {
+        downloadButton.dataset.program = tab.dataset.program;
+        downloadButton.textContent = 'Download ' + tab.textContent.trim() + ' guide (PDF)';
+      }
     }
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { select(tab); });
@@ -1202,6 +1233,111 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
         }
       });
     });
+  });
+
+  var downloadButton = document.getElementById('reference-download');
+  downloadButton.addEventListener('click', function () {
+    var selectedTab = document.querySelector('#tutorials [role="tablist"][aria-label="Choose a quick reference guide"] [aria-selected="true"]');
+    var panel = document.getElementById(selectedTab.getAttribute('aria-controls'));
+    var program = selectedTab.textContent.trim();
+    var lines = [];
+    var y = 700;
+
+    function pdfText(value) {
+      return value
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[–—]/g, '-')
+        .replace(/…/g, '...')
+        .replace(/[^\x20-\x7E]/g, '?')
+        .replace(/([\\()])/g, '\\$1');
+    }
+
+    function addText(value, x, font, size) {
+      lines.push('BT /' + font + ' ' + size + ' Tf 1 0 0 1 ' + x + ' ' + y + ' Tm (' + pdfText(value) + ') Tj ET');
+    }
+
+    function wrap(value, maxLength) {
+      var words = value.split(/\s+/);
+      var wrapped = [];
+      var current = '';
+      words.forEach(function (word) {
+        if (current && (current.length + word.length + 1) > maxLength) {
+          wrapped.push(current);
+          current = word;
+        } else {
+          current += (current ? ' ' : '') + word;
+        }
+      });
+      if (current) wrapped.push(current);
+      return wrapped;
+    }
+
+    addText(program + ' Quick Reference', 48, 'F2', 18);
+    y -= 18;
+    addText('Tools, terminology, and practical reminders', 48, 'F1', 9);
+    y -= 16;
+    lines.push('0.78 w 48 ' + y + ' m 564 ' + y + ' l S');
+    y -= 15;
+
+    Array.prototype.forEach.call(panel.querySelectorAll('.reference-card'), function (card) {
+      addText(card.querySelector('h4').textContent.trim(), 48, 'F2', 11);
+      y -= 15;
+
+      Array.prototype.forEach.call(card.querySelectorAll('dl dt'), function (term) {
+        var definition = term.nextElementSibling;
+        var shortcuts = Array.prototype.map.call(definition.querySelectorAll('kbd'), function (key) {
+          return key.textContent.trim();
+        });
+        var description = definition.cloneNode(true);
+        Array.prototype.forEach.call(description.querySelectorAll('kbd'), function (key) {
+          key.remove();
+        });
+        var detail = description.textContent.trim();
+        var text = term.textContent.trim() + ': ';
+        if (shortcuts.length) text += shortcuts.join(' / ') + (detail ? ' - ' : '');
+        text += detail;
+
+        wrap(text, 105).forEach(function (line, index) {
+          addText(line, index ? 58 : 48, 'F1', 8.5);
+          y -= 11;
+        });
+      });
+      y -= 7;
+    });
+
+    var stream = lines.join('\n');
+    var objects = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+      '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream'
+    ];
+    var pdf = '%PDF-1.4\n';
+    var offsets = [0];
+    objects.forEach(function (object, index) {
+      offsets.push(pdf.length);
+      pdf += (index + 1) + ' 0 obj\n' + object + '\nendobj\n';
+    });
+    var xrefOffset = pdf.length;
+    pdf += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n';
+    offsets.slice(1).forEach(function (offset) {
+      pdf += String(offset).padStart(10, '0') + ' 00000 n \n';
+    });
+    pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
+
+    var url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = program.toLowerCase() + '-quick-reference.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 })();
 </script>
