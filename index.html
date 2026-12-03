@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adobe InDesign and Adobe Illustrator for beginners</title>
+<title>Adobe InDesign &amp; Illustrator for Beginners 2026-2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Fraunces:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
   --btn-ink: var(--espresso);
   --foot-bg: var(--espresso);
   --foot-ink: var(--cream);
-  --foot-head: var(--indesign);
+  --foot-head: var(--cream);
   --display: "Fraunces", Georgia, serif;
   --body: "Figtree", "Segoe UI", system-ui, sans-serif;
   --serif: "Fraunces", Georgia, serif;
@@ -240,6 +240,14 @@ section { padding: clamp(52px, 8vw, 96px) 0; }
 .practice { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; background: var(--card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); padding: 22px 28px; }
 .practice p { font-weight: 700; max-width: 46ch; }
 .practice .links { display: flex; flex-wrap: wrap; gap: 12px; }
+#tutorials .practice .links a:first-child {
+  background: var(--illustrator);
+  color: var(--espresso);
+}
+#tutorials .practice .links a:last-child {
+  background: var(--indesign);
+  color: var(--espresso);
+}
 .quick-reference { margin-top: 44px; }
 .quick-reference > h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .quick-reference > p { margin-top: 10px; color: var(--muted); }
@@ -352,7 +360,7 @@ body {
 }
 .hero::after { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .bento {
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
 }
@@ -367,7 +375,7 @@ body {
   -webkit-backdrop-filter: none;
 }
 .b-title::before {
-  content: "PLC COHORT  /  2026—2027";
+  content: "ADOBE INDESIGN & ILLUSTRATOR FOR BEGINNERS 2026-2027";
   display: inline-flex;
   margin-bottom: 24px;
   color: var(--blue);
@@ -621,10 +629,9 @@ footer { border-top: 1px solid rgb(245 244 235 / 12%); }
 footer .ck-band { background: var(--cyan); }
 
 @media (max-width: 900px) {
-  .bento { grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); }
-  .b-title, .b-row, .b-art { grid-column: auto; grid-row: auto; }
-  .b-art { min-height: 0; }
-  .b-row { grid-column: 1 / -1; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .b-title, .b-row { grid-column: 1; grid-row: auto; }
+  .b-row { grid-row: 2; }
   .gallery figure:nth-child(n) { grid-column: span 6; margin-top: 0; }
 }
 @media (max-width: 680px) {
@@ -634,10 +641,9 @@ footer .ck-band { background: var(--cyan); }
   .nav a { padding: 7px 12px; }
   .hero { padding-top: 44px; }
   .bento { grid-template-columns: 1fr; }
-  .b-title, .b-art, .b-row { grid-column: 1; }
+  .b-title, .b-row { grid-column: 1; }
   .b-title { grid-row: 1; }
-  .b-art { grid-row: 2; width: min(100%, 430px); justify-self: center; aspect-ratio: 1 / 1.05; }
-  .b-row { grid-row: 3; grid-template-columns: 1fr 1fr; }
+  .b-row { grid-row: 2; grid-template-columns: 1fr 1fr; }
   .stat { min-height: 0; padding: 18px; }
   .stat b { font-size: 1.05rem; }
   .gallery figure:nth-child(n) { grid-column: span 6; }
@@ -645,7 +651,6 @@ footer .ck-band { background: var(--cyan); }
 }
 @media (max-width: 480px) {
   .b-row { grid-template-columns: 1fr; }
-  .b-art { padding: 18px; }
   .sticker { width: 90px; height: 90px; font-size: .86rem; }
   .gallery { gap: 16px 12px; }
   .gallery figure:nth-child(n) { grid-column: span 6; }
@@ -666,7 +671,8 @@ body {
 }
 .brand i { border-color: var(--espresso); }
 .nav a:hover { background: var(--illustrator); color: var(--espresso); border-color: var(--illustrator); }
-.nav .drive-link { background: var(--indesign); color: var(--espresso); }
+.nav .drive-link,
+.nav .drive-link:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
 .btn.ghost { color: var(--espresso); border-color: rgb(59 18 8 / 36%); }
 .btn.ghost:hover { background: var(--espresso); color: var(--cream); }
 .panel { border-color: rgb(59 18 8 / 14%); }
@@ -882,7 +888,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Back to top">
       <i class="ck" aria-hidden="true"></i>
-      <span>PLC Cohort 2026-2027</span>
+      <span>Adobe InDesign &amp; Illustrator for Beginners 2026-2027</span>
     </a>
     <nav class="nav" aria-label="Page sections">
       <a href="#about">Overview</a>
@@ -909,10 +915,6 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
         <a class="btn" href="#about">See what you’ll learn</a>
         <a class="btn ghost" href="#projects">Browse projects</a>
       </div>
-    </div>
-
-    <div class="panel b-art ck">
-      <img class="mini-flyer" src="images/mini-flyer.jpg" alt="Mini flyer reading Let’s Get Creative, featuring Illustrator and InDesign app icons." width="256" height="280">
     </div>
 
     <div class="b-row">
@@ -1217,7 +1219,7 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
 <footer>
   <div class="ck ck-band" aria-hidden="true"></div>
   <div class="wrap">
-    <strong>Adobe InDesign and Adobe Illustrator for beginners</strong>
+    <strong>Adobe InDesign &amp; Illustrator for Beginners 2026-2027</strong>
     <span>A professional learning cohort for colleagues.</span>
     <small>Adobe, InDesign, and Illustrator are trademarks of Adobe. This page is not affiliated with or endorsed by Adobe.</small>
   </div>
