@@ -226,7 +226,7 @@ section { padding: clamp(52px, 8vw, 96px) 0; }
 .tool kbd { font: 700 0.8rem var(--body); color: var(--detail); border: 2px solid var(--detail); border-radius: 8px; padding: 1px 8px; background: var(--bg); white-space: nowrap; }
 
 /* tutorials */
-.sessions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; list-style: none; padding: 0; }
+.sessions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 44px; list-style: none; padding: 0; }
 .session { display: flex; flex-direction: column; }
 .session:nth-child(1) { background: color-mix(in srgb, var(--card) 84%, transparent); --a: var(--cyan); --b: var(--bg); }
 .session:nth-child(2) { background: color-mix(in srgb, var(--cyan) 16%, white); --a: var(--cyan); --b: var(--bg); }
@@ -754,6 +754,25 @@ section h2 { color: var(--espresso); }
 .session:nth-child(3) h3 { color: var(--espresso); }
 .session:nth-child(4) { background: var(--illustrator); color: var(--espresso); }
 .session:nth-child(4) h3 { color: var(--espresso); }
+#tutorials .session {
+  border-color: rgb(239 231 230 / 22%);
+  background: var(--espresso);
+  color: var(--cream);
+}
+#tutorials .session h3 { color: var(--cream); }
+#tutorials .session::before { height: 6px; border: 0; background: var(--cream); }
+#tutorials .session:nth-child(1)::before { background: var(--indesign); }
+#tutorials .session:nth-child(2)::before { background: var(--illustrator); }
+#tutorials .session .btn {
+  align-self: center;
+  width: 100%;
+  max-width: 300px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--cream);
+  color: var(--espresso);
+  text-align: center;
+}
 .practice, .reference-card {
   border-color: rgb(59 18 8 / 14%);
   background: rgb(255 255 255 / 48%);
@@ -985,32 +1004,35 @@ footer .ck-band { --a: var(--latte); --b: var(--espresso); background: var(--lat
   <!-- TUTORIALS SECTION: Cohort sessions, practice, and quick reference -->
 <section id="tutorials">
   <div class="wrap">
-    <h2>How the PLC runs</h2>
+    <h2>PLC Tutorials</h2>
     <p class="lead">Each PLC session includes a hands-on mini project. As you practice Illustrator and InDesign, you’ll add your finished work to a growing magazine-style portfolio.</p>
 
     <ul class="sessions">
       <li class="pack session">
         <div class="pack-body">
-          <h3>Mini projects</h3>
-          <p>Try a focused design task in each session, from simple graphics to page layouts.</p>
+          <h3>Day 1 - InDesign Workspace and Mini Magazine Page Project</h3>
+          <a class="btn" href="https://drive.google.com/drive/folders/1oJhW-K0VjbuzxK1iRUUNFdR-ptniptbI?usp=drive_link" target="_blank" rel="noopener">Open Day 1 tutorial</a>
         </div>
       </li>
       <li class="pack session">
         <div class="pack-body">
-          <h3>Practice new tools</h3>
-          <p>Use Illustrator and InDesign tools to build visual elements, work with type, and arrange a page.</p>
+          <h3>Day 2 - Image Trace Your New Year Goal in Illustrator</h3>
+          <a class="btn" href="https://drive.google.com/drive/folders/1A5nVH7hEo5MQ7y-ZMzcGvYmw2Ws1YTPI?usp=drive_link" target="_blank" rel="noopener">Open Day 2 tutorial</a>
         </div>
       </li>
       <li class="pack session">
         <div class="pack-body">
-          <h3>Grow your magazine</h3>
-          <p>Save each mini project and bring the pieces together in an evolving magazine layout.</p>
+          <h3>Day 3 - TBD</h3>
         </div>
       </li>
       <li class="pack session">
         <div class="pack-body">
-          <h3>Show your progress</h3>
-          <p>At the end of the PLC, we’ll collect each person’s finished magazine and arrange to have a copy printed for every cohort member.</p>
+          <h3>Day 4 - TBD</h3>
+        </div>
+      </li>
+      <li class="pack session">
+        <div class="pack-body">
+          <h3>Day 5 - TBD</h3>
         </div>
       </li>
     </ul>
